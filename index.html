@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b15">
+  <meta name="description" content="Get your game on at Shasswin's 10th birthday party!">
+  <title>Shasswin Levels Up to 10!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap');
+    :root { color-scheme: dark; --lime:#50ff48; --blue:#26d9ff; --ink:#090b15; --panel:#111525; --white:#f7fbff; }
+    * { box-sizing:border-box }
+    html { scroll-behavior:smooth }
+    body { margin:0; color:var(--white); background:var(--ink); font-family:Rajdhani,system-ui,sans-serif; font-size:19px; overflow-x:hidden }
+    body::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none; background:radial-gradient(ellipse at 50% 10%,#112148 0,transparent 54%),radial-gradient(ellipse at 10% 70%,#082425 0,transparent 38%),#090b15 }
+    .scanlines { position:fixed; inset:0; z-index:5; pointer-events:none; opacity:.12; background:repeating-linear-gradient(0deg,transparent 0 3px,#000 4px 5px) }
+    .wrap { width:min(1120px,92vw); margin:auto }
+    header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; text-transform:uppercase; letter-spacing:.13em; font-weight:700 }
+    .brand { color:var(--lime); text-shadow:0 0 14px #50ff4870 }
+    .status { color:#aab7cb; font-size:.8em; display:flex; align-items:center; gap:9px }
+    .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--lime); box-shadow:0 0 12px var(--lime); animation:pulse 1.3s infinite }
+    .hero { min-height:690px; display:grid; grid-template-columns:1fr .9fr; gap:clamp(24px,5vw,72px); align-items:center; padding:42px 0 72px }
+    .eyebrow { font:10px 'Press Start 2P',monospace; color:var(--blue); letter-spacing:.08em; line-height:2; text-shadow:0 0 12px #26d9ff77 }
+    h1 { margin:22px 0 16px; font:clamp(42px,7vw,82px)/1.08 'Press Start 2P',monospace; letter-spacing:-.08em; text-transform:uppercase }
+    h1 .level { color:var(--blue); text-shadow:0 0 26px #26d9ff90 }
+    h1 .ten { color:var(--lime); text-shadow:0 0 24px #50ff4880 }
+    .intro { max-width:460px; color:#c5cedc; font-size:clamp(21px,2.5vw,27px); margin:22px 0 30px }
+    .actions { display:flex; gap:13px; flex-wrap:wrap }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:56px; padding:0 24px; border:1px solid #ffffff34; border-radius:8px; color:var(--white); text-decoration:none; font-weight:700; text-transform:uppercase; letter-spacing:.08em; transition:transform .18s,box-shadow .18s,background .18s }
+    .btn:hover { transform:translateY(-3px) }
+    .btn-primary { background:var(--lime); border-color:var(--lime); color:#071006; box-shadow:0 0 24px #50ff4850 }
+    .btn-primary:hover { box-shadow:0 0 34px #50ff4890 }
+    .btn-ghost:hover { background:#ffffff12; box-shadow:0 0 20px #26d9ff2e }
+    .poster-frame { position:relative; width:min(100%,425px); margin:auto; padding:9px; background:linear-gradient(135deg,var(--blue),#9149ff 50%,var(--lime)); border-radius:12px; box-shadow:0 0 60px #2454c633,18px 18px 0 #ffffff0c; transform:rotate(1deg) }
+    .poster-frame::before { content:"PLAYER 01"; position:absolute; top:-16px; right:-12px; padding:8px 12px; background:var(--lime); color:#071006; font:9px 'Press Start 2P',monospace; transform:rotate(3deg); z-index:1 }
+    .poster-frame video { display:block; width:100%; height:auto; max-height:78vh; object-fit:cover; border-radius:6px; background:#05070c }
+    .float { position:absolute; color:var(--lime); font:16px 'Press Start 2P',monospace; text-shadow:0 0 15px currentColor; animation:float 3s ease-in-out infinite }
+    .f1 { top:13%; right:-15%; color:var(--blue) }.f2 { bottom:18%; left:-16%; animation-delay:-1s }
+    .section-label { color:var(--blue); font:10px 'Press Start 2P',monospace; letter-spacing:.08em; text-align:center; margin:0 0 26px }
+    .details { padding:40px 0 90px }
+    .card-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px }
+    .card { min-height:170px; padding:24px; background:linear-gradient(145deg,#151b2c,#101321); border:1px solid #ffffff17; border-radius:10px; position:relative; overflow:hidden }
+    .card::after { content:""; position:absolute; width:110px; height:110px; border:1px solid #26d9ff2c; transform:rotate(45deg); right:-63px; bottom:-63px }
+    .icon { color:var(--lime); font-size:25px; line-height:1 }
+    .card h2 { font-size:16px; text-transform:uppercase; letter-spacing:.15em; color:#91a0b7; margin:17px 0 5px }
+    .card p { font-size:24px; line-height:1.2; font-weight:700; margin:0 }
+    .card a { color:inherit; text-decoration-color:#50ff4877; text-underline-offset:4px }
+    .note { margin:18px auto 0; color:#9ca9bc; text-align:center; font-size:18px }
+    .rsvp { text-align:center; padding:52px 20px 66px; border:1px solid #26d9ff45; border-radius:14px; background:radial-gradient(ellipse at center,#17213a,#0e1220 75%); box-shadow:0 0 45px #26d9ff0d; margin-bottom:65px }
+    .rsvp h2 { font:clamp(20px,3.4vw,31px)/1.6 'Press Start 2P',monospace; margin:0 0 14px }
+    .rsvp p { color:#b7c1d0; margin:0 0 25px }
+    .rsvp .btn { min-width:240px }
+    .rsvp-form { display:block; width:100%; min-height:820px; margin:26px auto 12px; border:0; border-radius:10px; background:#fff }
+    .form-fallback { margin:0 !important; font-size:16px }
+    .form-fallback a { color:var(--lime); text-underline-offset:4px }
+    footer { text-align:center; color:#6f7a8e; padding:0 0 28px; font:9px 'Press Start 2P',monospace; line-height:2.1 }
+    .pixel { color:var(--lime) }
+    .confetti { position:fixed; top:-12px; width:8px; height:12px; pointer-events:none; z-index:10; animation:fall 2.5s linear forwards }
+    @keyframes pulse { 50% { opacity:.45;box-shadow:0 0 3px var(--lime) } }
+    @keyframes float { 50% { transform:translateY(-12px) rotate(8deg) } }
+    @keyframes fall { to { transform:translateY(105vh) rotate(720deg);opacity:.2 } }
+    @media(max-width:760px) { .hero { grid-template-columns:1fr; text-align:center; padding:48px 0 58px; gap:45px }.intro { margin-left:auto; margin-right:auto }.actions { justify-content:center }.poster-frame { width:min(75%,360px) }.card-grid { grid-template-columns:1fr }.card { min-height:140px }.status { font-size:0 } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important } }
+  </style>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="wrap"><div class="brand">★ Player One Party</div><div class="status"><i class="dot"></i> Party status: loading fun</div></header>
+  <main>
+    <section class="hero wrap">
+      <div>
+        <div class="eyebrow">★★★ You are invited ★★★</div>
+        <h1><span class="level">Level</span><br><span class="ten">10</span><br>Unlocked</h1>
+        <p class="intro">Shasswin is hitting double digits! Get your game on and celebrate a legendary birthday.</p>
+        <div class="actions"><a class="btn btn-primary" href="#rsvp">Join the party <span aria-hidden="true">➜</span></a><a class="btn btn-ghost" href="#details">Mission details ↓</a></div>
+      </div>
+      <div class="poster-frame"><span class="float f1" aria-hidden="true">✦</span><span class="float f2" aria-hidden="true">✚</span><video src="birthday-animation.mp4" poster="WhatsApp Image 2026-12-03 at 08.04.19 (1).jpeg" autoplay muted loop playsinline controls aria-label="Animated preview of Shasswin's birthday invitation">Your browser does not support embedded video. <a href="birthday-animation.mp4">Watch the invitation animation</a>.</video></div>
+    </section>
+    <section class="details wrap" id="details">
+      <p class="section-label">[ Mission briefing ]</p>
+      <div class="card-grid">
+        <article class="card"><div class="icon" aria-hidden="true">◷</div><h2>Party time</h2><p>Tuesday, Dec 22<br>4:00 PM EST</p></article>
+        <article class="card"><div class="icon" aria-hidden="true">⌖</div><h2>Party zone</h2><p>Shasswin's home<br></p></article>
+        <article class="card"><div class="icon" aria-hidden="true">▣</div><h2>Player</h2><p>Shasswin<br>turns 10!</p></article>
+      </div>
+      <p class="note">Hosted by Arularasan & Kalaipriya · Questions? Call (616) 990-7072</p>
+    </section>
+    <section class="rsvp wrap" id="rsvp">
+      <p class="section-label">[ Save your player slot ]</p>
+      <h2>Ready, player 2?</h2>
+      <p>Let us know if you can make it. We can't wait to celebrate with you!</p>
+      <p class="rsvp-deadline">Please RSVP by Wednesday, December 9, 2026 at 12:00 PM (noon).</p>
+      <iframe class="rsvp-form" src="https://forms.gle/HV43XTQon387nc7W8?embedded=true" title="Shasswin's birthday party RSVP form" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p class="form-fallback">Form not loading? <a href="https://forms.gle/HV43XTQon387nc7W8" target="_blank" rel="noopener">Open the RSVP form in a new tab ↗</a></p>
+    </section>
+  </main>
+  <footer class="wrap">THANKS FOR PLAYING · GAME ON!</footer>
+  <script>
+    const launchConfetti = () => {
+      for (let i = 0; i < 55; i++) {
+        const bit = document.createElement('i'); bit.className = 'confetti';
+        bit.style.left = Math.random() * 100 + 'vw';
+        bit.style.background = ['#50ff48','#26d9ff','#ff4ddd','#ffd84a'][i % 4];
+        bit.style.animationDelay = Math.random() * .7 + 's'; document.body.appendChild(bit);
+        setTimeout(() => bit.remove(), 3300);
+      }
+    };
+
+    document.querySelector('.btn-primary[href="#rsvp"]').addEventListener('click', launchConfetti);
+    launchConfetti();
+    window.setInterval(launchConfetti, 10000);
+  </script>
+</body>
+</html>
